@@ -1,0 +1,22 @@
+void Renderer::present() {
+    // 1. Draw graphical layer (Sixel)
+    std::string sixel = encode_sixel();
+    console::write_output(sixel);
+
+    // 2. Draw character layer (ANSI)
+    std::string ansi = "";
+    for (int y = 0; y < h_; y++) {
+        for (int x = 0; x < w_; x++) {
+            int idx = y * w_ + x;
+            if (front_[idx] != back_[idx]) {
+                ansi += ansi_move(x, y);
+                ansi += ansi_fg(front_[idx].fg);
+                ansi += ansi_bg(front_[idx].bg);
+                ansi += front_[idx].glyph;
+                back_[idx] = front_[idx];
+            }
+        }
+    }
+    console::write_output(ansi);
+    fflush(stdout);
+}

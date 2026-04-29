@@ -1,0 +1,8 @@
+RED
+3000 0 11 11 1 0
+1
+0 2
+1
+trainer_route_1_defeated 0
+1
+0 5 55 Treecko 3 1 2 7
